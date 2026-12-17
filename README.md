@@ -5,7 +5,7 @@ Static home page (HTML, CSS, vanilla JS) for https://www.concretesurfaceprosfl.c
 ```
 index.html      page markup
 css/styles.css  all styles (brand tokens are CSS variables at the top)
-js/main.js      quote forms, flake picker, nav, counters
+js/main.js      quote forms, nav, counters
 ```
 
 Preview locally with any static server:
@@ -35,14 +35,13 @@ Business details, reviews, pricing ($4–$6/sq ft garages), warranty (lifetime, 
 4. Services: Get a Quote (pre-selects the project in the quote form) + Learn more
 5. Why Florida floors fail (with a Learn more about us button)
 6. Recent projects: each one links to its own page and shows how long it took
-7. Flake color picker
-8. 4-step process
-9. Google reviews
-10. Warranty + financing
-11. Service areas: compact county cards, every county and city links to its own page
-12. FAQ: 5 questions with a sticky intro and a link to the full `/faq` page
-13. Final quote form: the same 3-step form as the hero
-14. Footer with services, service areas and company links
+7. 4-step process
+8. Google reviews
+9. Warranty + financing
+10. Service areas: compact county cards, every county and city links to its own page
+11. FAQ: 5 questions with a sticky intro and a link to the full `/faq` page
+12. Final quote form: the same 3-step form as the hero
+13. Footer with services, service areas and company links
 
 ## Service area URLs
 
@@ -67,6 +66,7 @@ Each area links to its own page. These pages still need to be built:
 Each project in the gallery links to its own page (still to be built):
 
 ```
+/project-highlights                    (all projects)
 /project-highlights/waterfront-lanai   /project-highlights/pool-deck
 /project-highlights/screened-pool-enclosure   /project-highlights/bike-storage-room
 /project-highlights/backyard-patio   /project-highlights/covered-entry
@@ -76,7 +76,6 @@ Each project in the gallery links to its own page (still to be built):
 
 | Item | Where |
 | --- | --- |
-| Flake blend names and colors (illustrative) | `BLENDS` in `js/main.js` |
 | Logo and photos are loaded from the current site's CDN | copy them into this repo before the old site is switched off |
 | Lead delivery (forms don't send anywhere yet) | `sendLead()` in `js/main.js` |
 | Warranty terms for exterior surfaces | warranty card, FAQ |

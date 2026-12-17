@@ -12,15 +12,6 @@
     commercial: [["Under 1,500 sq ft", "Under 1,500 sq ft"], ["1,500-5,000 sq ft", "1,500-5,000 sq ft"], ["5,000+ sq ft", "5,000+ sq ft"], ["Not sure", "Not sure"]]
   };
 
-  var BLENDS = [
-    { name: "Graphite Storm", base: "#3a3d42", flakes: ["#16171a", "#5f636a", "#a3a8ae", "#e4e5e6", "#2b2d31"] },
-    { name: "Harbor Fog",     base: "#8c9095", flakes: ["#ffffff", "#565a5f", "#b9bdc2", "#2a2c2f", "#d8dadc"] },
-    { name: "Saddle Ridge",   base: "#8a7a66", flakes: ["#43352a", "#c8b597", "#f1e9d6", "#6c5843", "#a08a6c"] },
-    { name: "Midnight Ember", base: "#1e1f22", flakes: ["#050505", "#b4471b", "#e07b3d", "#5b5e63", "#8e9196"] },
-    { name: "Glacier",        base: "#d8dbdf", flakes: ["#ffffff", "#9aa1a8", "#5d6670", "#c5d1da", "#7e8790"] },
-    { name: "Coastal Slate",  base: "#4e5c67", flakes: ["#202d36", "#8ea2b0", "#dde6eb", "#6c7e8b", "#b7c4cd"] }
-  ];
-
   var $ = function (sel, ctx) { return (ctx || document).querySelector(sel); };
   var $$ = function (sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); };
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -291,65 +282,6 @@
       if (heroCard && heroCard.pickProject) heroCard.pickProject(link.dataset.quoteProject);
     });
   });
-
-  /* ---------- Flake blend preview ---------- */
-  function seeded(seed) {
-    return function () {
-      seed |= 0; seed = seed + 0x6D2B79F5 | 0;
-      var t = Math.imul(seed ^ seed >>> 15, 1 | seed);
-      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
-      return ((t ^ t >>> 14) >>> 0) / 4294967296;
-    };
-  }
-
-  function drawFlake(canvas, blend, density, scale) {
-    var ctx = canvas.getContext("2d");
-    var w = canvas.width, h = canvas.height;
-    var rand = seeded(1337);
-    ctx.fillStyle = blend.base;
-    ctx.fillRect(0, 0, w, h);
-    var count = Math.round(w * h * density);
-    for (var i = 0; i < count; i++) {
-      var x = rand() * w, y = rand() * h;
-      var size = (2 + rand() * 6) * scale;
-      var sides = 4 + Math.floor(rand() * 3);
-      var rot = rand() * Math.PI * 2;
-      ctx.fillStyle = blend.flakes[Math.floor(rand() * blend.flakes.length)];
-      ctx.beginPath();
-      for (var s = 0; s < sides; s++) {
-        var a = rot + (s / sides) * Math.PI * 2;
-        var r = size * (0.55 + rand() * 0.6);
-        var px = x + Math.cos(a) * r, py = y + Math.sin(a) * r * 0.8;
-        if (s === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
-      }
-      ctx.closePath();
-      ctx.fill();
-    }
-  }
-
-  var flakeCanvas = $("#flakeCanvas");
-  var swatchWrap = $("#swatches");
-  if (flakeCanvas && swatchWrap) {
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    flakeCanvas.width = 720 * dpr;
-    flakeCanvas.height = 540 * dpr;
-    var blendName = $("#blendName");
-
-    function selectBlend(i) {
-      drawFlake(flakeCanvas, BLENDS[i], 0.012 / dpr, 1.15 * dpr);
-      blendName.textContent = BLENDS[i].name;
-    }
-
-    BLENDS.forEach(function (b, i) {
-      var label = document.createElement("label");
-      label.className = "swatch";
-      label.innerHTML = '<input type="radio" name="blend" value="' + i + '"' + (i === 0 ? " checked" : "") + '><canvas width="220" height="138" aria-hidden="true"></canvas><span>' + b.name + "</span>";
-      swatchWrap.appendChild(label);
-      drawFlake($("canvas", label), b, 0.03, 0.7);
-      $("input", label).addEventListener("change", function () { selectBlend(i); });
-    });
-    selectBlend(0);
-  }
 
   /* ---------- FAQ: one open at a time ---------- */
   var faqs = $$(".faq-item");
