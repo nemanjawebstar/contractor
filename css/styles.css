@@ -407,18 +407,23 @@ h3 { font-size: clamp(1.15rem, 1.6vw, 1.32rem); font-weight: 600; letter-spacing
 .guarantee__card--finance p:not(.eyebrow) { margin-bottom: 26px; }
 
 /* ---------- Service areas ---------- */
-.areas__grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(32px, 5vw, 72px); align-items: center; }
+.areas__grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(32px, 5vw, 72px); align-items: start; }
+.areas__intro { position: sticky; top: 104px; }
 .areas__intro > p:not(.eyebrow) { margin-top: 18px; color: var(--muted); font-size: 1.05rem; }
 .areas__actions { display: flex; align-items: center; gap: 16px 24px; flex-wrap: wrap; margin-top: 28px; }
-ul.areas__list { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 6px 24px; }
-.areas__row { display: grid; grid-template-columns: 200px 1fr; gap: 6px 20px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--line); }
-.areas__row:last-child { border-bottom: 0; }
-.areas__county { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-display); font-weight: 600; color: var(--navy); }
-.areas__county .ico { width: 18px; height: 18px; color: var(--red); flex: none; align-self: center; }
-.areas__county:hover { color: var(--red); }
-.areas__cities { display: flex; flex-wrap: wrap; gap: 6px 20px; }
-.areas__cities a { color: var(--text); font-weight: 500; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; transition: color .2s, text-decoration-color .2s; }
-.areas__cities a:hover { color: var(--red); text-decoration-color: currentColor; }
+.areas__panel { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+.areas__col { display: grid; gap: 26px; }
+.areas__county { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; font-family: var(--font-display); font-weight: 600; font-size: 1.02rem; color: var(--navy); }
+.areas__county > .ico { width: 18px; height: 18px; color: var(--red); flex: none; }
+.areas__county-more { margin-left: auto; display: inline-flex; align-items: center; gap: 4px; font-size: .8rem; font-weight: 500; color: var(--muted); transition: color .2s; }
+.areas__county-more .ico { width: 14px; height: 14px; transition: transform .2s; }
+.areas__county:hover .areas__county-more { color: var(--red); }
+.areas__county:hover .areas__county-more .ico { transform: translateX(3px); }
+.areas__cities { display: grid; gap: 8px; }
+.area-link { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; background: var(--white); border: 1px solid var(--line); border-radius: 10px; font-weight: 500; color: var(--text); transition: border-color .2s, color .2s, background .2s, transform .2s; }
+.area-link .ico { width: 16px; height: 16px; color: var(--red); transition: transform .2s; }
+.area-link:hover { border-color: var(--red); color: var(--red); transform: translateX(2px); }
+.area-link:hover .ico { transform: translateX(3px); }
 
 /* ---------- FAQ ---------- */
 .faq__grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(32px, 5vw, 72px); align-items: start; }
@@ -489,6 +494,7 @@ ul.areas__list { background: var(--white); border: 1px solid var(--line); border
 @media (max-width: 1180px) {
   .services__grid { grid-template-columns: repeat(2, 1fr); }
   .areas__grid { grid-template-columns: 1fr; }
+  .areas__intro { position: static; }
 }
 
 @media (max-width: 1024px) {
@@ -557,8 +563,9 @@ ul.areas__list { background: var(--white); border: 1px solid var(--line); border
   .guarantee__card--warranty { grid-template-columns: 1fr; }
   .seal { width: 130px; }
 
-  ul.areas__list { padding: 4px 18px; }
-  .areas__row { grid-template-columns: 1fr; }
+  .areas__panel { grid-template-columns: 1fr; }
+  .areas__cities { grid-template-columns: 1fr 1fr; }
+  .area-link { padding: 11px 10px 11px 12px; gap: 6px; font-size: .9rem; white-space: nowrap; }
 
   .hero__rating { font-size: .8rem; gap: 6px; padding: 6px 12px 6px 6px; }
   .hero__rating .ico--google { width: 22px; height: 22px; }
