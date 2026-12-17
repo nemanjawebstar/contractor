@@ -166,9 +166,9 @@ h3 { font-size: clamp(1.15rem, 1.6vw, 1.32rem); font-weight: 600; letter-spacing
 
 /* Secondary phone link */
 .call-link { display: inline-flex; align-items: center; gap: 12px; line-height: 1.2; font-family: var(--font-display); font-weight: 600; font-size: 1.08rem; color: var(--white); }
-.call-link small { display: block; font-family: var(--font-body); font-weight: 400; font-size: .8rem; color: var(--muted-light); }
+.call-link small { display: block; margin-bottom: 6px; font-family: var(--font-body); font-weight: 400; font-size: .8rem; line-height: 1; color: var(--muted-light); }
 .call-link__icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, .35); transition: background .2s, border-color .2s; }
-.call-link:hover .call-link__icon { background: rgba(255, 255, 255, .1); border-color: var(--white); }
+.call-link:hover .call-link__icon { background: var(--red); border-color: var(--red); }
 .call-link--card { margin-top: 26px; padding: 10px 22px 10px 10px; background: var(--white); border-radius: 99px; border: 1px solid var(--line); color: var(--navy); transition: transform .2s; }
 .call-link--card small { color: var(--muted); }
 .call-link--card .call-link__icon { background: var(--red); color: var(--white); border: 0; }
@@ -246,14 +246,10 @@ h3 { font-size: clamp(1.15rem, 1.6vw, 1.32rem); font-weight: 600; letter-spacing
 .hero__checks { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 10px 22px; }
 .hero__checks li { display: flex; align-items: center; gap: 8px; font-size: .95rem; font-weight: 500; }
 .hero__checks .ico { width: 20px; height: 20px; padding: 3px; border-radius: 50%; background: var(--red); color: var(--white); }
-.hero__phone { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; color: var(--white); white-space: nowrap; transition: color .2s; }
-.hero__phone .ico { width: 22px; height: 22px; color: var(--red-light); }
-.hero__phone:hover { color: var(--red-light); }
 .hero__ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 28px; }
 
 /* ---------- Quote card ---------- */
 .quote-card { background: var(--white); color: var(--text); border-radius: var(--radius-lg); padding: clamp(22px, 2.6vw, 32px); position: relative; }
-.quote-card::before { content: ""; position: absolute; inset: 0 0 auto; height: 6px; border-radius: var(--radius-lg) var(--radius-lg) 0 0; background: var(--red); }
 .quote-card__title { font-size: 1.65rem; }
 .quote-card__sub { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: .9rem; margin-top: 4px; }
 .quote-card__sub .ico { color: var(--red); }
