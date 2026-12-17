@@ -124,29 +124,22 @@ h3 { font-size: clamp(1.15rem, 1.6vw, 1.32rem); font-weight: 600; letter-spacing
   border: 2px solid transparent; border-radius: 8px;
   background: var(--btn-bg); color: var(--btn-fg);
   font-family: var(--font-display); font-weight: 600; font-size: 1rem; line-height: 1.1; text-align: center;
-  position: relative; overflow: hidden; isolation: isolate;
-  transition: transform .25s ease, background-color .2s ease, border-color .2s ease, color .25s ease;
+  position: relative; overflow: hidden;
+  transition: background-color .25s ease, border-color .25s ease, color .25s ease;
 }
-/* Hover: a darker fill sweeps in from the left, the button lifts and the arrow slides */
-.btn::before {
-  content: ""; position: absolute; inset: -2px; z-index: -1;
-  background: var(--btn-sweep, var(--navy-800));
-  clip-path: polygon(0 0, 0 0, -20% 100%, -20% 100%);
-  transition: clip-path .45s cubic-bezier(.2, .7, .2, 1);
+/* Hover: the color changes and the arrow slides out to the right, then comes back in from the left */
+.btn:hover, .btn:focus-visible { background: var(--btn-hover-bg, var(--btn-bg)); border-color: var(--btn-hover-bg, transparent); color: var(--btn-hover-fg, var(--btn-fg)); }
+.btn:hover .ico:last-child, .btn:focus-visible .ico:last-child { animation: arrow-loop .5s cubic-bezier(.4, 0, .2, 1); }
+@keyframes arrow-loop {
+  0% { transform: translateX(0); opacity: 1; }
+  45% { transform: translateX(18px); opacity: 0; }
+  46% { transform: translateX(-18px); opacity: 0; }
+  100% { transform: translateX(0); opacity: 1; }
 }
-.btn:hover::before, .btn:focus-visible::before { clip-path: polygon(0 0, 120% 0, 100% 100%, -20% 100%); }
-.btn:hover { transform: translateY(-2px); }
-.btn .ico { transition: transform .3s cubic-bezier(.2, .7, .2, 1); }
-.btn:hover .ico:last-child { transform: translateX(5px); }
-.btn:active { transform: translateY(0); }
-.btn--primary { --btn-bg: var(--red); --btn-fg: var(--white); --btn-sweep: var(--navy); }
-.header .btn--primary, .hero .btn--primary, .section--dark .btn--primary, .guarantee__card--finance .btn--primary { --btn-sweep: #3D38A0; }
-.btn--primary:hover, .btn--primary:focus-visible { border-color: var(--btn-sweep); transition-duration: .25s, .2s, .45s, .25s; }
-.btn--outline { --btn-bg: transparent; --btn-fg: var(--navy); --btn-sweep: var(--navy); border-color: var(--navy); }
-.btn--outline:hover { --btn-fg: var(--white); }
+.btn--primary { --btn-bg: var(--red); --btn-fg: var(--white); --btn-hover-bg: var(--navy); }
+.header .btn--primary, .hero .btn--primary, .section--dark .btn--primary, .guarantee__card--finance .btn--primary { --btn-hover-bg: #3D38A0; }
+.btn--outline { --btn-bg: transparent; --btn-fg: var(--navy); --btn-hover-bg: var(--navy); --btn-hover-fg: var(--white); border-color: var(--navy); }
 .btn--text { --btn-bg: transparent; --btn-fg: var(--muted); padding: 0 8px; min-height: 44px; }
-.btn--text::before { display: none; }
-.btn--text:hover { transform: none; }
 .btn--text:hover { --btn-fg: var(--navy); }
 .btn--text:hover .ico:last-child { transform: none; }
 .btn--sm { min-height: 44px; padding: 0 18px; font-size: .94rem; }
@@ -372,6 +365,7 @@ h3 { font-size: clamp(1.15rem, 1.6vw, 1.32rem); font-weight: 600; letter-spacing
 .reviews__grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(32px, 5vw, 72px); align-items: start; }
 .reviews__summary { position: sticky; top: calc(var(--header-h) + 24px); }
 .rating-box { margin-top: 28px; background: var(--white); border-radius: var(--radius-lg); padding: 26px; border: 1px solid var(--line); }
+.rating-box__link { margin-top: 22px; }
 .rating-box__top { display: flex; align-items: center; gap: 18px; }
 .rating-box__score { font-family: var(--font-display); font-weight: 700; font-size: 3.8rem; line-height: .9; color: var(--navy); letter-spacing: -.04em; }
 .rating-box__top p { display: flex; align-items: center; gap: 8px; margin-top: 6px; font-size: .9rem; color: var(--muted); font-weight: 500; }
@@ -419,9 +413,9 @@ h3 { font-size: clamp(1.15rem, 1.6vw, 1.32rem); font-weight: 600; letter-spacing
 .areas__county:hover .areas__county-more { color: var(--red); }
 .areas__county:hover .areas__county-more .ico { transform: translateX(3px); }
 .areas__cities { display: grid; gap: 8px; }
-.area-link { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; background: var(--white); border: 1px solid var(--line); border-radius: 10px; font-weight: 500; color: var(--text); transition: border-color .2s, color .2s, background .2s, transform .2s; }
+.area-link { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; background: var(--white); border: 1px solid var(--line); border-radius: 10px; font-weight: 500; color: var(--text); transition: border-color .2s, color .2s, background .2s; }
 .area-link .ico { width: 16px; height: 16px; color: var(--red); transition: transform .2s; }
-.area-link:hover { border-color: var(--red); color: var(--red); transform: translateX(2px); }
+.area-link:hover { border-color: var(--red); color: var(--red); }
 .area-link:hover .ico { transform: translateX(3px); }
 
 /* ---------- FAQ ---------- */
