@@ -409,23 +409,20 @@ h3 { font-size: clamp(1.15rem, 1.6vw, 1.32rem); font-weight: 600; letter-spacing
 .guarantee__card--finance { background: var(--navy); color: #D7D6EA; display: flex; flex-direction: column; align-items: flex-start; position: relative; overflow: hidden; }
 .guarantee__card--finance h3 { color: var(--white); font-size: clamp(1.5rem, 2.2vw, 1.9rem); margin-bottom: 14px; }
 .guarantee__card--finance p:not(.eyebrow) { margin-bottom: 26px; }
-.guarantee__icon { position: absolute; right: -20px; top: -20px; width: 180px; height: 180px; color: rgba(255, 255, 255, .06); }
 
 /* ---------- Service areas ---------- */
-.areas__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-.area-card { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; }
-.area-card__county { display: flex; align-items: center; gap: 10px; padding: 12px 16px; background: var(--navy); color: var(--white); font-family: var(--font-display); font-weight: 600; font-size: .95rem; transition: background .2s; }
-.area-card__county .ico { color: var(--red-light); width: 18px; height: 18px; }
-.area-card__county .ico--arrow { margin-left: auto; width: 18px; height: 18px; color: var(--white); opacity: .6; transition: transform .2s, opacity .2s; }
-.area-card__county:hover { background: var(--navy-600); }
-.area-card__county:hover .ico--arrow { transform: translateX(3px); opacity: 1; }
-.area-card__cities { display: flex; flex-wrap: wrap; gap: 6px; padding: 12px; }
-.area-card__cities a { display: inline-block; padding: 5px 11px; border: 1px solid var(--line); border-radius: 99px; font-size: .86rem; font-weight: 500; color: var(--text); transition: background .2s, color .2s, border-color .2s; }
-.area-card__cities a:hover { background: var(--red); border-color: var(--red); color: var(--white); }
-.areas__cta { margin-top: 16px; display: flex; align-items: center; justify-content: space-between; gap: 18px 32px; flex-wrap: wrap; padding: 16px 22px; background: var(--white); border: 1px dashed #C9C7DE; border-radius: var(--radius-lg); }
-.areas__cta p { color: var(--muted); }
-.areas__cta strong { color: var(--navy); font-family: var(--font-display); font-weight: 600; }
-.areas__cta-actions { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+.areas__grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(32px, 5vw, 72px); align-items: center; }
+.areas__intro > p:not(.eyebrow) { margin-top: 18px; color: var(--muted); font-size: 1.05rem; }
+.areas__actions { display: flex; align-items: center; gap: 16px 24px; flex-wrap: wrap; margin-top: 28px; }
+ul.areas__list { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 6px 24px; }
+.areas__row { display: grid; grid-template-columns: 200px 1fr; gap: 6px 20px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.areas__row:last-child { border-bottom: 0; }
+.areas__county { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-display); font-weight: 600; color: var(--navy); }
+.areas__county .ico { width: 18px; height: 18px; color: var(--red); flex: none; align-self: center; }
+.areas__county:hover { color: var(--red); }
+.areas__cities { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+.areas__cities a { color: var(--text); font-weight: 500; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; transition: color .2s, text-decoration-color .2s; }
+.areas__cities a:hover { color: var(--red); text-decoration-color: currentColor; }
 
 /* ---------- FAQ ---------- */
 .faq__grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(32px, 5vw, 72px); align-items: start; }
@@ -495,7 +492,7 @@ h3 { font-size: clamp(1.15rem, 1.6vw, 1.32rem); font-weight: 600; letter-spacing
 
 @media (max-width: 1180px) {
   .services__grid { grid-template-columns: repeat(2, 1fr); }
-  .areas__grid { grid-template-columns: repeat(2, 1fr); }
+  .areas__grid { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 1024px) {
@@ -564,8 +561,8 @@ h3 { font-size: clamp(1.15rem, 1.6vw, 1.32rem); font-weight: 600; letter-spacing
   .guarantee__card--warranty { grid-template-columns: 1fr; }
   .seal { width: 130px; }
 
-  .areas__grid { grid-template-columns: 1fr; }
-  .areas__cta { padding: 20px; }
+  ul.areas__list { padding: 4px 18px; }
+  .areas__row { grid-template-columns: 1fr; }
 
   .hero__rating { font-size: .8rem; gap: 6px; padding: 6px 12px 6px 6px; }
   .hero__rating .ico--google { width: 22px; height: 22px; }
