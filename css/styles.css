@@ -80,6 +80,8 @@ legend { padding: 0; }
 
 .container { width: min(100% - 40px, var(--container)); margin-inline: auto; }
 .ico { width: 1.1em; height: 1.1em; flex: none; }
+/* The arrow icon has built-in padding on its left; pull it closer to the text */
+.ico:has(use[href="#i-arrow"]) { margin-left: -2px; }
 .ico--google { width: 1.15em; height: 1.15em; }
 
 /* ---------- Typography ---------- */
@@ -119,7 +121,7 @@ h3 { font-size: clamp(1.15rem, 1.6vw, 1.32rem); font-weight: 600; letter-spacing
 /* ---------- Buttons ---------- */
 .btn {
   --btn-bg: var(--navy); --btn-fg: var(--white);
-  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
   min-height: 50px; padding: 0 24px;
   border: 2px solid transparent; border-radius: 8px;
   background: var(--btn-bg); color: var(--btn-fg);
@@ -146,7 +148,7 @@ h3 { font-size: clamp(1.15rem, 1.6vw, 1.32rem); font-weight: 600; letter-spacing
 .btn--lg { min-height: 56px; padding: 0 30px; font-size: 1.05rem; }
 .btn--block { width: 100%; }
 
-.link-arrow { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-display); font-weight: 600; color: var(--navy); }
+.link-arrow { display: inline-flex; align-items: center; gap: 4px; font-family: var(--font-display); font-weight: 600; color: var(--navy); }
 .link-arrow .ico { color: var(--red); transition: transform .2s; }
 .link-arrow:hover { color: var(--red); }
 .link-arrow:hover .ico { transform: translateX(4px); }
