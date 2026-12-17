@@ -215,17 +215,14 @@
     return obj;
   }
 
-  /* ---------- Multi-step quote form ---------- */
-  var quoteForm = $("#quoteForm");
-  if (quoteForm) {
-    var steps = $$(".step", quoteForm);
+  /* ---------- Multi-step quote forms (hero + bottom of page) ---------- */
+  function initQuoteCard(card) {
+    var form = $("form", card);
+    var steps = $$(".step", form);
     var current = 0;
-    var btnNext = $("#quoteNext");
-    var btnBack = $("#quoteBack");
-    var btnSubmit = $("#quoteSubmit");
-    var bar = $("#quoteProgress");
-    var label = $("#quoteStepLabel");
-
+    var q = function (name) { return $('[data-q="' + name + '"]', card); };
+    var btnNext = q("next"), btnBack = q("back"), btnSubmit = q("submit");
+    var bar = q("progress"), label = q("label"), success = q("success");
     var radioRequired = { 0: ["project"], 1: ["size", "timeline"] };
 
     function showStep(i) {
@@ -241,8 +238,8 @@
     function validateRadios(names) {
       var ok = true;
       names.forEach(function (name) {
-        var checked = quoteForm.querySelector('input[name="' + name + '"]:checked');
-        var err = $('[data-error-for="' + name + '"]', quoteForm);
+        var checked = form.querySelector('input[name="' + name + '"]:checked');
+        var err = $('[data-error-for="' + name + '"]', form);
         if (err) err.classList.toggle("is-visible", !checked);
         if (!checked) ok = false;
       });
@@ -252,13 +249,13 @@
     btnNext.addEventListener("click", function () {
       if (!validateRadios(radioRequired[current] || [])) return;
       showStep(current + 1);
-      var firstInput = $("input:not([type=radio])", steps[current]);
+      var firstInput = $("input:not([type=radio]):not([type=hidden])", steps[current]);
       if (firstInput && window.innerWidth > 720) firstInput.focus({ preventScroll: true });
     });
     btnBack.addEventListener("click", function () { showStep(current - 1); });
 
     // Size options follow the project type
-    var sizeChips = $$("#sizeChips .chip");
+    var sizeChips = $$(".chip", q("sizes"));
     function setSizeOptions(type) {
       var opts = SIZE_OPTIONS[type] || SIZE_OPTIONS.garage;
       sizeChips.forEach(function (chip, i) {
@@ -270,32 +267,31 @@
     }
 
     // Auto-advance when the first step tile is picked
-    $$('input[name="project"]', quoteForm).forEach(function (r) {
+    $$('input[name="project"]', form).forEach(function (r) {
       r.addEventListener("change", function () {
-        var err = $('[data-error-for="project"]', quoteForm);
+        var err = $('[data-error-for="project"]', form);
         if (err) err.classList.remove("is-visible");
         setSizeOptions(r.value);
         setTimeout(function () { if (current === 0) showStep(1); }, 220);
       });
     });
-    $$('input[name="size"], input[name="timeline"]', quoteForm).forEach(function (r) {
+    $$('input[name="size"], input[name="timeline"]', form).forEach(function (r) {
       r.addEventListener("change", function () {
-        var err = $('[data-error-for="' + r.name + '"]', quoteForm);
+        var err = $('[data-error-for="' + r.name + '"]', form);
         if (err) err.classList.remove("is-visible");
       });
     });
 
-    quoteForm.addEventListener("submit", function (e) {
+    form.addEventListener("submit", function (e) {
       e.preventDefault();
       if (current !== steps.length - 1) { btnNext.click(); return; }
-      if (!validateFields(quoteForm, ["name", "phone", "zip", "email"])) return;
-      var data = formData(quoteForm); data.source = "hero-quote";
+      if (!validateFields(form, ["name", "phone", "zip", "email"])) return;
+      var data = formData(form); data.source = card.dataset.quoteCard + "-quote";
       btnSubmit.disabled = true;
       sendLead(data).then(function () {
-        var success = $("#quoteSuccess");
-        $("[data-success-name]", success).textContent = firstName(quoteForm);
-        quoteForm.hidden = true;
-        $(".quote-card__head .progress").hidden = true;
+        $("[data-success-name]", success).textContent = firstName(form);
+        form.hidden = true;
+        bar.parentNode.hidden = true;
         label.hidden = true;
         success.hidden = false;
         success.focus();
@@ -303,32 +299,22 @@
     });
 
     showStep(0);
-  }
 
-  /* ---------- Service card "Get a Quote" picks the project in the quote form ---------- */
+    // Lets other parts of the page pick a project in this form
+    card.pickProject = function (type) {
+      var radio = form.querySelector('input[name="project"][value="' + type + '"]');
+      if (radio) { radio.checked = true; radio.dispatchEvent(new Event("change", { bubbles: true })); }
+    };
+  }
+  $$("[data-quote-card]").forEach(initQuoteCard);
+
+  /* ---------- Service card "Get a Quote" picks the project in the hero form ---------- */
+  var heroCard = $('[data-quote-card="hero"]');
   $$("[data-quote-project]").forEach(function (link) {
     link.addEventListener("click", function () {
-      var radio = quoteForm && quoteForm.querySelector('input[name="project"][value="' + link.dataset.quoteProject + '"]');
-      if (radio) { radio.checked = true; radio.dispatchEvent(new Event("change", { bubbles: true })); }
+      if (heroCard && heroCard.pickProject) heroCard.pickProject(link.dataset.quoteProject);
     });
   });
-
-  /* ---------- Contact form ---------- */
-  var contactForm = $("#contactForm");
-  if (contactForm) {
-    contactForm.addEventListener("submit", function (e) {
-      e.preventDefault();
-      if (!validateFields(contactForm, ["name", "phone", "email", "zip", "project"])) return;
-      var data = formData(contactForm); data.source = "contact";
-      sendLead(data).then(function () {
-        var success = $("#contactSuccess");
-        $("[data-success-name]", success).textContent = firstName(contactForm);
-        contactForm.hidden = true;
-        success.hidden = false;
-        success.focus();
-      });
-    });
-  }
 
   /* ---------- Cost estimator ---------- */
   var estForm = $("#estimatorForm");
@@ -404,18 +390,15 @@
       });
     });
 
-    // "Lock in my exact price" carries the estimate into the contact form
+    // The estimate CTA carries the project and estimate into the bottom quote form
     var estCta = $("#estimateCta");
+    var bottomCard = $('[data-quote-card="contact"]');
     estCta.addEventListener("click", function () {
       var r = calc();
-      if (!contactForm) return;
-      var sel = contactForm.elements.project;
-      if (sel) sel.value = r.type;
-      var msg = contactForm.elements.message;
-      if (msg && !msg.value) {
-        msg.value = "Online estimate: " + r.sqft + " sq ft " + r.type + ", " + r.finish + " finish (" + money(r.low) + "–" + money(r.high) + ").";
-      }
-      setTimeout(function () { var n = $("#c-name"); if (n) n.focus({ preventScroll: true }); }, 600);
+      if (!bottomCard) return;
+      var hidden = $('input[name="estimate"]', bottomCard);
+      if (hidden) hidden.value = r.sqft + " sq ft " + r.type + ", " + r.finish + " finish (" + money(r.low) + "–" + money(r.high) + ")";
+      if (bottomCard.pickProject) bottomCard.pickProject(r.type);
     });
 
     calc();

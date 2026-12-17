@@ -34,15 +34,15 @@ Business details, reviews, pricing ($4–$6/sq ft garages), warranty (lifetime, 
 3. Proof bar: 5.0 Google rating, lifetime warranty, 1-day installs, 4 counties
 4. Services: Get a Quote (pre-selects the project in the quote form) + Learn more
 5. Why Florida floors fail
-6. Cost estimator (pre-fills the contact form)
+6. Cost estimator (its button picks the project in the bottom quote form and attaches the estimate)
 7. Recent projects: each one links to its own page and shows how long it took
 8. Flake color picker
 9. 4-step process
 10. Google reviews
 11. Warranty + financing
-12. Service areas: every county and city links to its own page
-13. FAQ
-14. Final quote form
+12. Service areas: compact county cards, every county and city links to its own page
+13. FAQ: 5 questions with a sticky intro and a link to the full `/faq` page
+14. Final quote form: the same 3-step form as the hero
 15. Footer with services, service areas and company links
 
 ## Service area URLs
@@ -58,6 +58,10 @@ Each area links to its own page. These pages still need to be built:
 /service-areas/manatee-county  /service-areas/bradenton  /service-areas/palmetto
 /service-areas/hernando-county  /service-areas/spring-hill  /service-areas/brooksville
 ```
+
+## Other pages still to build
+
+- `/faq` (the full list of questions; the home page shows 5)
 
 ## Project URLs
 

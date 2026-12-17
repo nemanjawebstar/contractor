@@ -153,15 +153,16 @@
     </div>
 
     <!-- Multi-step quote form -->
-    <div class="quote-card" id="quote">
+    <div class="quote-card" id="quote" data-quote-card="hero">
       <div class="quote-card__head">
         <p class="quote-card__title">Get your free quote</p>
         <p class="quote-card__sub"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg> Takes 30 seconds &middot; No obligation</p>
-        <div class="progress" aria-hidden="true"><span class="progress__bar" id="quoteProgress"></span></div>
-        <p class="quote-card__step" id="quoteStepLabel">Step 1 of 3</p>
+        <div class="progress" aria-hidden="true"><span class="progress__bar" data-q="progress"></span></div>
+        <p class="quote-card__step" data-q="label">Step 1 of 3</p>
       </div>
 
       <form class="quote-form" id="quoteForm" novalidate>
+        <input type="hidden" name="estimate" value="">
         <!-- STEP 1 -->
         <fieldset class="step is-active" data-step="1">
           <legend>What are we coating?</legend>
@@ -177,7 +178,7 @@
         <!-- STEP 2 -->
         <fieldset class="step" data-step="2">
           <legend>How big is the space?</legend>
-          <div class="chips" id="sizeChips">
+          <div class="chips" data-q="sizes">
             <label class="chip"><input type="radio" name="size" value="1-car garage" required><span>1-car</span></label>
             <label class="chip"><input type="radio" name="size" value="2-car garage"><span>2-car</span></label>
             <label class="chip"><input type="radio" name="size" value="3-car+ garage"><span>3-car+</span></label>
@@ -222,14 +223,14 @@
         </fieldset>
 
         <div class="quote-form__nav">
-          <button type="button" class="btn btn--text" id="quoteBack" hidden><svg class="ico" aria-hidden="true"><use href="#i-arrow-left"/></svg> Back</button>
-          <button type="button" class="btn btn--primary btn--block" id="quoteNext">Continue <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
-          <button type="submit" class="btn btn--primary btn--block" id="quoteSubmit" hidden>Get Your Free Quote <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <button type="button" class="btn btn--text" data-q="back" hidden><svg class="ico" aria-hidden="true"><use href="#i-arrow-left"/></svg> Back</button>
+          <button type="button" class="btn btn--primary btn--block" data-q="next">Continue <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <button type="submit" class="btn btn--primary btn--block" data-q="submit" hidden>Get Your Free Quote <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
         </div>
         <p class="quote-form__secure"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg> Your info stays with us. We never sell or share it.</p>
       </form>
 
-      <div class="quote-success" id="quoteSuccess" hidden tabindex="-1">
+      <div class="quote-success" data-q="success" hidden tabindex="-1">
         <div class="quote-success__icon"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></div>
         <p class="quote-card__title">Thanks<span data-success-name></span>!</p>
         <p>We'll reach out shortly to schedule your free on-site estimate.</p>
@@ -406,7 +407,7 @@
           <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> UV-stable polyaspartic topcoat</li>
           <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> All-inclusive, zero hidden fees</li>
         </ul>
-        <a href="#contact" class="btn btn--primary btn--block btn--lg" id="estimateCta">Get Your Free Quote <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a href="#get-quote" class="btn btn--primary btn--block btn--lg" id="estimateCta">Get Your Free Quote <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         <p class="estimator__fine">Ballpark only. Garage flake floors typically run $4&ndash;$6 per sq ft. Your exact, all-inclusive price depends on slab condition and is confirmed at your free estimate.</p>
       </aside>
     </div>
@@ -669,21 +670,10 @@
         <div><p>No. We finish with a UV-stable polyaspartic topcoat that holds its color through a Tampa summer, instead of ambering the way epoxy topcoats do.</p></div>
       </details>
       <details class="faq-item">
-        <summary>Is it slippery when wet?</summary>
-        <div><p>Our flake systems add texture and grip, and our pool deck systems are designed for excellent slip resistance around water.</p></div>
-      </details>
-      <details class="faq-item">
-        <summary>What areas do you serve?</summary>
-        <div><p>We serve Hillsborough, Pinellas, Manatee and Hernando counties, including Tampa, St. Petersburg, Clearwater, Brandon, Riverview, Bradenton and Spring Hill. See all of our <a href="/service-areas">service areas</a>.</p></div>
-      </details>
-      <details class="faq-item">
-        <summary>Do you work on commercial projects?</summary>
-        <div><p>Yes. We coat warehouses, retail spaces, showrooms and industrial facilities with systems built for heavy machinery and foot traffic.</p></div>
-      </details>
-      <details class="faq-item">
         <summary>Is the estimate really free?</summary>
         <div><p>Yes, 100% free and no obligation. We evaluate your concrete, discuss your goals and give you a detailed, all-inclusive quote.</p></div>
       </details>
+      <a href="/faq" class="link-arrow faq__all">Read all questions <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </div>
   </div>
 </section>
@@ -709,56 +699,88 @@
       </div>
     </div>
 
-    <div class="contact__card">
-      <form id="contactForm" class="contact-form" novalidate>
-        <p class="contact-form__title">Get your free quote</p>
-        <div class="field-row">
+    <div class="quote-card" id="get-quote" data-quote-card="contact">
+      <div class="quote-card__head">
+        <p class="quote-card__title">Get your free quote</p>
+        <p class="quote-card__sub"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg> Takes 30 seconds &middot; No obligation</p>
+        <div class="progress" aria-hidden="true"><span class="progress__bar" data-q="progress"></span></div>
+        <p class="quote-card__step" data-q="label">Step 1 of 3</p>
+      </div>
+
+      <form class="quote-form" id="contactQuoteForm" novalidate>
+        <input type="hidden" name="estimate" value="">
+        <!-- STEP 1 -->
+        <fieldset class="step is-active" data-step="1">
+          <legend>What are we coating?</legend>
+          <div class="tiles">
+            <label class="tile"><input type="radio" name="project" value="garage" required><span><svg class="ico" aria-hidden="true"><use href="#i-car"/></svg>Garage</span></label>
+            <label class="tile"><input type="radio" name="project" value="pool"><span><svg class="ico" aria-hidden="true"><use href="#i-wave"/></svg>Pool Deck</span></label>
+            <label class="tile"><input type="radio" name="project" value="patio"><span><svg class="ico" aria-hidden="true"><use href="#i-sun"/></svg>Patio</span></label>
+            <label class="tile"><input type="radio" name="project" value="commercial"><span><svg class="ico" aria-hidden="true"><use href="#i-building"/></svg>Commercial</span></label>
+          </div>
+          <p class="field-error" data-error-for="project">Please choose a project type.</p>
+        </fieldset>
+
+        <!-- STEP 2 -->
+        <fieldset class="step" data-step="2">
+          <legend>How big is the space?</legend>
+          <div class="chips" data-q="sizes">
+            <label class="chip"><input type="radio" name="size" value="1-car garage" required><span>1-car</span></label>
+            <label class="chip"><input type="radio" name="size" value="2-car garage"><span>2-car</span></label>
+            <label class="chip"><input type="radio" name="size" value="3-car+ garage"><span>3-car+</span></label>
+            <label class="chip"><input type="radio" name="size" value="Not sure"><span>Not sure</span></label>
+          </div>
+          <p class="field-error" data-error-for="size">Pick a size, or "Not sure".</p>
+          <p class="step__q">When would you like it done?</p>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="timeline" value="ASAP" required><span>ASAP</span></label>
+            <label class="chip"><input type="radio" name="timeline" value="1-3 months"><span>1&ndash;3 months</span></label>
+            <label class="chip"><input type="radio" name="timeline" value="Just researching"><span>Just researching</span></label>
+          </div>
+          <p class="field-error" data-error-for="timeline">Let us know your timing.</p>
+        </fieldset>
+
+        <!-- STEP 3 -->
+        <fieldset class="step" data-step="3">
+          <legend>Where should we send your quote?</legend>
           <div class="field">
             <label for="c-name">Full name</label>
-            <input id="c-name" name="name" type="text" autocomplete="name" required>
+            <input id="c-name" name="name" type="text" autocomplete="name" required placeholder="Jane Smith">
             <p class="field-error" data-error-for="name">Please enter your name.</p>
           </div>
-          <div class="field">
-            <label for="c-phone">Phone</label>
-            <input id="c-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required>
-            <p class="field-error" data-error-for="phone">Enter a valid phone number.</p>
+          <div class="field-row">
+            <div class="field">
+              <label for="c-phone">Phone</label>
+              <input id="c-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="(813) 555-0123">
+              <p class="field-error" data-error-for="phone">Enter a valid phone number.</p>
+            </div>
+            <div class="field">
+              <label for="c-zip">ZIP code</label>
+              <input id="c-zip" name="zip" type="text" autocomplete="postal-code" inputmode="numeric" maxlength="5" required placeholder="33634">
+              <p class="field-error" data-error-for="zip">Enter a 5-digit ZIP.</p>
+            </div>
           </div>
-        </div>
-        <div class="field-row">
           <div class="field">
             <label for="c-email">Email <span class="opt">(optional)</span></label>
-            <input id="c-email" name="email" type="email" autocomplete="email">
+            <input id="c-email" name="email" type="email" autocomplete="email" placeholder="jane@email.com">
             <p class="field-error" data-error-for="email">That email doesn't look right.</p>
           </div>
-          <div class="field">
-            <label for="c-zip">ZIP code</label>
-            <input id="c-zip" name="zip" type="text" autocomplete="postal-code" inputmode="numeric" maxlength="5" required>
-            <p class="field-error" data-error-for="zip">Enter a 5-digit ZIP.</p>
-          </div>
+          <p class="consent">By submitting, you agree Concrete Surface Pros may call or text you about your project. Consent isn't a condition of purchase. Msg &amp; data rates may apply.</p>
+        </fieldset>
+
+        <div class="quote-form__nav">
+          <button type="button" class="btn btn--text" data-q="back" hidden><svg class="ico" aria-hidden="true"><use href="#i-arrow-left"/></svg> Back</button>
+          <button type="button" class="btn btn--primary btn--block" data-q="next">Continue <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <button type="submit" class="btn btn--primary btn--block" data-q="submit" hidden>Get Your Free Quote <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
         </div>
-        <div class="field">
-          <label for="c-project">Project</label>
-          <select id="c-project" name="project" required>
-            <option value="">Choose one&hellip;</option>
-            <option value="garage">Garage floor</option>
-            <option value="pool">Pool deck</option>
-            <option value="patio">Patio</option>
-            <option value="commercial">Commercial</option>
-            <option value="other">Something else</option>
-          </select>
-          <p class="field-error" data-error-for="project">Please choose a project.</p>
-        </div>
-        <div class="field">
-          <label for="c-msg">Anything we should know? <span class="opt">(optional)</span></label>
-          <textarea id="c-msg" name="message" rows="3" placeholder="Cracks, stains, preferred colors, timing&hellip;"></textarea>
-        </div>
-        <button type="submit" class="btn btn--primary btn--block btn--lg">Get Your Free Quote <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
-        <p class="consent">By submitting, you agree Concrete Surface Pros may call or text you about your project. Consent isn't a condition of purchase.</p>
+        <p class="quote-form__secure"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg> Your info stays with us. We never sell or share it.</p>
       </form>
-      <div class="quote-success" id="contactSuccess" hidden tabindex="-1">
+
+      <div class="quote-success" data-q="success" hidden tabindex="-1">
         <div class="quote-success__icon"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></div>
-        <p class="quote-card__title">Thanks<span data-success-name></span>, we've got it!</p>
-        <p>We'll reach out shortly to schedule your free estimate.</p>
+        <p class="quote-card__title">Thanks<span data-success-name></span>!</p>
+        <p>We'll reach out shortly to schedule your free on-site estimate.</p>
+        <p class="muted">Can't wait? Call us at <a href="tel:+17274209541">(727) 420-9541</a>.</p>
       </div>
     </div>
   </div>
