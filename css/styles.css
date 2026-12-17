@@ -169,11 +169,10 @@ h3 { font-size: clamp(1.15rem, 1.6vw, 1.32rem); font-weight: 600; letter-spacing
 .call-link small { display: block; margin-bottom: 6px; font-family: var(--font-body); font-weight: 400; font-size: .8rem; line-height: 1; color: var(--muted-light); }
 .call-link__icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, .35); transition: background .2s, border-color .2s; }
 .call-link:hover .call-link__icon { background: var(--red); border-color: var(--red); }
-.call-link--card { margin-top: 26px; padding: 10px 22px 10px 10px; background: var(--white); border-radius: 99px; border: 1px solid var(--line); color: var(--navy); transition: transform .2s; }
-.call-link--card small { color: var(--muted); }
-.call-link--card .call-link__icon { background: var(--red); color: var(--white); border: 0; }
-.call-link--card:hover { transform: translateY(-2px); }
-.call-link--card:hover .call-link__icon { background: var(--red-600); }
+.call-link--light { color: var(--navy); }
+.call-link--light small { color: var(--muted); }
+.call-link--light .call-link__icon { border-color: var(--line); color: var(--navy); }
+.call-link--light:hover .call-link__icon { color: var(--white); }
 
 /* ---------- Header (single slim bar) ---------- */
 .header {
@@ -246,7 +245,7 @@ h3 { font-size: clamp(1.15rem, 1.6vw, 1.32rem); font-weight: 600; letter-spacing
 .hero__checks { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 10px 22px; }
 .hero__checks li { display: flex; align-items: center; gap: 8px; font-size: .95rem; font-weight: 500; }
 .hero__checks .ico { width: 20px; height: 20px; padding: 3px; border-radius: 50%; background: var(--red); color: var(--white); }
-.hero__ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 28px; }
+.cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 28px; }
 
 /* ---------- Quote card ---------- */
 .quote-card { background: var(--white); color: var(--text); border-radius: var(--radius-lg); padding: clamp(22px, 2.6vw, 32px); position: relative; }
@@ -426,7 +425,7 @@ h3 { font-size: clamp(1.15rem, 1.6vw, 1.32rem); font-weight: 600; letter-spacing
 .area-link:hover .ico { transform: translateX(3px); }
 
 /* ---------- FAQ ---------- */
-.faq__grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(32px, 5vw, 72px); align-items: start; }
+.faq__grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: clamp(32px, 5vw, 72px); align-items: start; }
 .faq__intro { position: sticky; top: 104px; }
 .faq__intro > p:not(.eyebrow) { margin-top: 18px; color: var(--muted); font-size: 1.05rem; }
 .faq__list { display: grid; gap: 12px; }
@@ -437,7 +436,7 @@ h3 { font-size: clamp(1.15rem, 1.6vw, 1.32rem); font-weight: 600; letter-spacing
 .faq-item summary::after { content: ""; flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23262261' stroke-width='2.4' stroke-linecap='round' d='M12 6v12M6 12h12'/%3E%3C/svg%3E") center / 14px no-repeat; border: 1px solid var(--line); transition: transform .25s, background-color .25s; }
 .faq-item[open] summary::after { transform: rotate(45deg); background-color: var(--red-soft); border-color: #F2CFD1; }
 .faq-item div { padding: 0 22px 20px; color: var(--muted); }
-.faq__all { justify-self: start; margin-top: 8px; }
+.faq__all { justify-self: center; margin-top: 12px; }
 .faq-item a { color: var(--red); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
 
 /* ---------- Contact ---------- */
@@ -541,7 +540,7 @@ h3 { font-size: clamp(1.15rem, 1.6vw, 1.32rem); font-weight: 600; letter-spacing
   .logo__text { font-size: 1rem; }
   .logo__text small { font-size: .66rem; }
 
-  .hero__ctas .btn { flex: 1 1 100%; }
+  .cta-row .btn { flex: 1 1 100%; }
   .field-row { grid-template-columns: 1fr; gap: 0; }
 
   .proof__grid { grid-template-columns: 1fr 1fr; gap: 14px 20px; padding-block: 16px; }
