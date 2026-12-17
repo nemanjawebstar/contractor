@@ -38,7 +38,7 @@ Business details, reviews, pricing ($4–$6/sq ft garages), warranty (lifetime, 
 7. 4-step process
 8. Google reviews
 9. Warranty + financing
-10. Service areas: compact county cards, every county and city links to its own page
+10. Service areas: title and quote button on the left, counties and cities listed on the right; each links to its own page
 11. FAQ: 5 questions with a sticky intro and a link to the full `/faq` page
 12. Final quote form: the same 3-step form as the hero
 13. Footer with services, service areas and company links
