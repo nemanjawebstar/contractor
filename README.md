@@ -32,10 +32,10 @@ Business details, reviews, pricing ($4–$6/sq ft garages), warranty (lifetime, 
 1. Slim header: logo left; links, phone and **Get Your Free Quote** button right
 2. Hero with a 3-step quote form (project, size + timing, contact)
 3. Proof bar: 5.0 Google rating, lifetime warranty, 1-day installs, 4 counties
-4. Services (links to the existing service pages)
-5. Why Florida floors fail: comparison table
+4. Services: Get a Quote (pre-selects the project in the quote form) + Learn more
+5. Why Florida floors fail
 6. Cost estimator (pre-fills the contact form)
-7. Recent projects gallery
+7. Recent projects: each one links to its own page and shows how long it took
 8. Flake color picker
 9. 4-step process
 10. Google reviews
@@ -59,6 +59,16 @@ Each area links to its own page. These pages still need to be built:
 /service-areas/hernando-county  /service-areas/spring-hill  /service-areas/brooksville
 ```
 
+## Project URLs
+
+Each project in the gallery links to its own page (still to be built):
+
+```
+/project-highlights/waterfront-lanai   /project-highlights/pool-deck
+/project-highlights/screened-pool-enclosure   /project-highlights/bike-storage-room
+/project-highlights/backyard-patio   /project-highlights/covered-entry
+```
+
 ## Still to confirm before launch
 
 | Item | Where |
@@ -68,3 +78,4 @@ Each area links to its own page. These pages still need to be built:
 | Logo and photos are loaded from the current site's CDN | copy them into this repo before the old site is switched off |
 | Lead delivery (forms don't send anywhere yet) | `sendLead()` in `js/main.js` |
 | Warranty terms for exterior surfaces | warranty card, FAQ |
+| Project durations (placeholders: 1–2 days) | gallery in `index.html` |

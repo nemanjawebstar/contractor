@@ -305,6 +305,14 @@
     showStep(0);
   }
 
+  /* ---------- Service card "Get a Quote" picks the project in the quote form ---------- */
+  $$("[data-quote-project]").forEach(function (link) {
+    link.addEventListener("click", function () {
+      var radio = quoteForm && quoteForm.querySelector('input[name="project"][value="' + link.dataset.quoteProject + '"]');
+      if (radio) { radio.checked = true; radio.dispatchEvent(new Event("change", { bubbles: true })); }
+    });
+  });
+
   /* ---------- Contact form ---------- */
   var contactForm = $("#contactForm");
   if (contactForm) {
@@ -393,14 +401,6 @@
         });
         range.value = defaults[r.value];
         calc();
-      });
-    });
-
-    // Service cards preselect a project type
-    $$("[data-preset]").forEach(function (link) {
-      link.addEventListener("click", function () {
-        var radio = estForm.querySelector('input[name="etype"][value="' + link.dataset.preset + '"]');
-        if (radio) { radio.checked = true; radio.dispatchEvent(new Event("change", { bubbles: true })); }
       });
     });
 
