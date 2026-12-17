@@ -6,25 +6,33 @@
 
   /* ---------------------------------------------------------
      CONFIG — edit pricing and blends here
-     Prices are per square foot (low, high). PLACEHOLDER values:
-     confirm with the client before launch.
+     Prices are per square foot (low, high).
+     Garage flake ($4–$6) comes from the client's current site.
+     Every other number is an estimate: confirm with the client.
   --------------------------------------------------------- */
   var PRICING = {
     finishes: {
-      flake:    { low: 6.0, high: 9.0 },
-      metallic: { low: 9.0, high: 13.0 },
-      quartz:   { low: 7.5, high: 11.0 },
-      solid:    { low: 4.5, high: 7.0 }
+      flake:    { low: 4.0, high: 6.0 },
+      metallic: { low: 6.5, high: 9.5 },
+      quartz:   { low: 5.0, high: 7.5 },
+      solid:    { low: 3.5, high: 5.0 }
     },
-    typeFactor: { garage: 1, patio: 1.08, basement: 1.04, commercial: 0.9 },
+    typeFactor: { garage: 1, pool: 1.1, patio: 1.05, commercial: 0.9 },
     largeAreaDiscount: { over: 1500, factor: 0.9 },
     addons: {
       cracks:   { low: 250, high: 600 },              // flat
       stem:     { low: 300, high: 550 },              // flat
-      moisture: { low: 1.25, high: 2.0, perSqft: true }
+      antislip: { low: 0.25, high: 0.5, perSqft: true }
     },
-    minimum: 1500,
-    financeMonths: 60
+    minimum: 1000
+  };
+
+  // Quote form step 2 size options per project type
+  var SIZE_OPTIONS = {
+    garage:     [["1-car", "1-car garage"], ["2-car", "2-car garage"], ["3-car+", "3-car+ garage"], ["Not sure", "Not sure"]],
+    pool:       [["Small", "Pool deck under 400 sq ft"], ["Medium", "Pool deck 400-800 sq ft"], ["Large", "Pool deck 800+ sq ft"], ["Not sure", "Not sure"]],
+    patio:      [["Small", "Patio under 200 sq ft"], ["Medium", "Patio 200-400 sq ft"], ["Large", "Patio 400+ sq ft"], ["Not sure", "Not sure"]],
+    commercial: [["Under 1,500 sq ft", "Under 1,500 sq ft"], ["1,500-5,000 sq ft", "1,500-5,000 sq ft"], ["5,000+ sq ft", "5,000+ sq ft"], ["Not sure", "Not sure"]]
   };
 
   var BLENDS = [
@@ -44,10 +52,6 @@
   /* ---------- Dynamic bits ---------- */
   var yearEl = $("#year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
-  var next = new Date(); next.setMonth(next.getMonth() + 1);
-  $$("[data-next-month]").forEach(function (el) {
-    el.textContent = next.toLocaleString("en-US", { month: "long" });
-  });
 
   /* ---------- Header: scrolled state + mobile CTA ---------- */
   var header = $("#header");
@@ -253,11 +257,24 @@
     });
     btnBack.addEventListener("click", function () { showStep(current - 1); });
 
+    // Size options follow the project type
+    var sizeChips = $$("#sizeChips .chip");
+    function setSizeOptions(type) {
+      var opts = SIZE_OPTIONS[type] || SIZE_OPTIONS.garage;
+      sizeChips.forEach(function (chip, i) {
+        var input = $("input", chip);
+        input.value = opts[i][1];
+        input.checked = false;
+        $("span", chip).textContent = opts[i][0];
+      });
+    }
+
     // Auto-advance when the first step tile is picked
     $$('input[name="project"]', quoteForm).forEach(function (r) {
       r.addEventListener("change", function () {
         var err = $('[data-error-for="project"]', quoteForm);
         if (err) err.classList.remove("is-visible");
+        setSizeOptions(r.value);
         setTimeout(function () { if (current === 0) showStep(1); }, 220);
       });
     });
@@ -311,7 +328,7 @@
     var range = $("#esize");
     var sizeOut = $("#esizeOut");
     var presetBtns = $$("#sizePresets button");
-    var lowEl = $("#estLow"), highEl = $("#estHigh"), monthlyEl = $("#estMonthly");
+    var lowEl = $("#estLow"), highEl = $("#estHigh");
     var priceWrap = $(".estimator__price");
     var lastLow = null;
 
@@ -339,7 +356,6 @@
 
       lowEl.textContent = money(low);
       highEl.textContent = money(high);
-      monthlyEl.textContent = money(Math.ceil(low / PRICING.financeMonths)) + "/mo";
 
       if (lastLow !== null && lastLow !== low && !reduceMotion) {
         priceWrap.classList.remove("flash"); void priceWrap.offsetWidth; priceWrap.classList.add("flash");
@@ -363,11 +379,11 @@
     // Update the size presets to suit the project type
     var presetSets = {
       garage:     [["1-car", 250], ["2-car", 450], ["3-car", 650], ["4-car", 850]],
-      patio:      [["Small", 200], ["Medium", 400], ["Large", 700], ["Pool deck", 1000]],
-      basement:   [["Small", 400], ["Medium", 800], ["Large", 1200], ["Full", 1600]],
+      pool:       [["Small", 300], ["Medium", 600], ["Large", 900], ["X-large", 1200]],
+      patio:      [["Small", 150], ["Medium", 300], ["Large", 500], ["X-large", 800]],
       commercial: [["1,500", 1500], ["2,500", 2500], ["3,500", 3500], ["5,000", 5000]]
     };
-    var defaults = { garage: 450, patio: 400, basement: 800, commercial: 2500 };
+    var defaults = { garage: 450, pool: 600, patio: 300, commercial: 2500 };
     $$('input[name="etype"]', estForm).forEach(function (r) {
       r.addEventListener("change", function () {
         var set = presetSets[r.value];
@@ -403,15 +419,6 @@
     });
 
     calc();
-  }
-
-  /* ---------- Before / after slider ---------- */
-  var ba = $("#beforeAfter");
-  if (ba) {
-    var baRange = $("#baRange");
-    var setPos = function () { ba.style.setProperty("--pos", baRange.value + "%"); };
-    baRange.addEventListener("input", setPos);
-    setPos();
   }
 
   /* ---------- Flake blend preview ---------- */
