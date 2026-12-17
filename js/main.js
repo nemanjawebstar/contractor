@@ -4,29 +4,6 @@
 (function () {
   "use strict";
 
-  /* ---------------------------------------------------------
-     CONFIG — edit pricing and blends here
-     Prices are per square foot (low, high).
-     Garage flake ($4–$6) comes from the client's current site.
-     Every other number is an estimate: confirm with the client.
-  --------------------------------------------------------- */
-  var PRICING = {
-    finishes: {
-      flake:    { low: 4.0, high: 6.0 },
-      metallic: { low: 6.5, high: 9.5 },
-      quartz:   { low: 5.0, high: 7.5 },
-      solid:    { low: 3.5, high: 5.0 }
-    },
-    typeFactor: { garage: 1, pool: 1.1, patio: 1.05, commercial: 0.9 },
-    largeAreaDiscount: { over: 1500, factor: 0.9 },
-    addons: {
-      cracks:   { low: 250, high: 600 },              // flat
-      stem:     { low: 300, high: 550 },              // flat
-      antislip: { low: 0.25, high: 0.5, perSqft: true }
-    },
-    minimum: 1000
-  };
-
   // Quote form step 2 size options per project type
   var SIZE_OPTIONS = {
     garage:     [["1-car", "1-car garage"], ["2-car", "2-car garage"], ["3-car+", "3-car+ garage"], ["Not sure", "Not sure"]],
@@ -47,7 +24,6 @@
   var $ = function (sel, ctx) { return (ctx || document).querySelector(sel); };
   var $$ = function (sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); };
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var money = function (n) { return "$" + Math.round(n).toLocaleString("en-US"); };
 
   /* ---------- Dynamic bits ---------- */
   var yearEl = $("#year");
@@ -315,94 +291,6 @@
       if (heroCard && heroCard.pickProject) heroCard.pickProject(link.dataset.quoteProject);
     });
   });
-
-  /* ---------- Cost estimator ---------- */
-  var estForm = $("#estimatorForm");
-  if (estForm) {
-    var range = $("#esize");
-    var sizeOut = $("#esizeOut");
-    var presetBtns = $$("#sizePresets button");
-    var lowEl = $("#estLow"), highEl = $("#estHigh");
-    var priceWrap = $(".estimator__price");
-    var lastLow = null;
-
-    function roundTo(n, step) { return Math.round(n / step) * step; }
-
-    function calc() {
-      var type = estForm.querySelector('input[name="etype"]:checked').value;
-      var finish = estForm.querySelector('input[name="efinish"]:checked').value;
-      var sqft = parseInt(range.value, 10);
-      var f = PRICING.finishes[finish];
-      var factor = PRICING.typeFactor[type] || 1;
-      if (sqft > PRICING.largeAreaDiscount.over) factor *= PRICING.largeAreaDiscount.factor;
-
-      var low = sqft * f.low * factor;
-      var high = sqft * f.high * factor;
-
-      $$('input[name="addon"]:checked', estForm).forEach(function (a) {
-        var ad = PRICING.addons[a.value];
-        low += ad.perSqft ? ad.low * sqft : ad.low;
-        high += ad.perSqft ? ad.high * sqft : ad.high;
-      });
-
-      low = Math.max(PRICING.minimum, roundTo(low, 50));
-      high = Math.max(low + 300, roundTo(high, 50));
-
-      lowEl.textContent = money(low);
-      highEl.textContent = money(high);
-
-      if (lastLow !== null && lastLow !== low && !reduceMotion) {
-        priceWrap.classList.remove("flash"); void priceWrap.offsetWidth; priceWrap.classList.add("flash");
-      }
-      lastLow = low;
-
-      sizeOut.textContent = sqft.toLocaleString("en-US") + " sq ft";
-      var pct = (sqft - range.min) / (range.max - range.min) * 100;
-      range.style.setProperty("--fill", pct + "%");
-      presetBtns.forEach(function (b) { b.classList.toggle("is-active", parseInt(b.dataset.size, 10) === sqft); });
-
-      return { type: type, finish: finish, sqft: sqft, low: low, high: high };
-    }
-
-    estForm.addEventListener("input", calc);
-    estForm.addEventListener("change", calc);
-    presetBtns.forEach(function (b) {
-      b.addEventListener("click", function () { range.value = b.dataset.size; calc(); });
-    });
-
-    // Update the size presets to suit the project type
-    var presetSets = {
-      garage:     [["1-car", 250], ["2-car", 450], ["3-car", 650], ["4-car", 850]],
-      pool:       [["Small", 300], ["Medium", 600], ["Large", 900], ["X-large", 1200]],
-      patio:      [["Small", 150], ["Medium", 300], ["Large", 500], ["X-large", 800]],
-      commercial: [["1,500", 1500], ["2,500", 2500], ["3,500", 3500], ["5,000", 5000]]
-    };
-    var defaults = { garage: 450, pool: 600, patio: 300, commercial: 2500 };
-    $$('input[name="etype"]', estForm).forEach(function (r) {
-      r.addEventListener("change", function () {
-        var set = presetSets[r.value];
-        presetBtns.forEach(function (b, i) {
-          b.textContent = r.value === "commercial" ? set[i][0] + " sq ft" : set[i][0];
-          b.dataset.size = set[i][1];
-        });
-        range.value = defaults[r.value];
-        calc();
-      });
-    });
-
-    // The estimate CTA carries the project and estimate into the bottom quote form
-    var estCta = $("#estimateCta");
-    var bottomCard = $('[data-quote-card="contact"]');
-    estCta.addEventListener("click", function () {
-      var r = calc();
-      if (!bottomCard) return;
-      var hidden = $('input[name="estimate"]', bottomCard);
-      if (hidden) hidden.value = r.sqft + " sq ft " + r.type + ", " + r.finish + " finish (" + money(r.low) + "–" + money(r.high) + ")";
-      if (bottomCard.pickProject) bottomCard.pickProject(r.type);
-    });
-
-    calc();
-  }
 
   /* ---------- Flake blend preview ---------- */
   function seeded(seed) {

@@ -5,7 +5,7 @@ Static home page (HTML, CSS, vanilla JS) for https://www.concretesurfaceprosfl.c
 ```
 index.html      page markup
 css/styles.css  all styles (brand tokens are CSS variables at the top)
-js/main.js      quote form, cost estimator, flake picker, nav, counters
+js/main.js      quote forms, flake picker, nav, counters
 ```
 
 Preview locally with any static server:
@@ -33,17 +33,16 @@ Business details, reviews, pricing ($4–$6/sq ft garages), warranty (lifetime, 
 2. Hero with a 3-step quote form (project, size + timing, contact)
 3. Proof bar: 5.0 Google rating, lifetime warranty, 1-day installs, 4 counties
 4. Services: Get a Quote (pre-selects the project in the quote form) + Learn more
-5. Why Florida floors fail
-6. Cost estimator (its button picks the project in the bottom quote form and attaches the estimate)
-7. Recent projects: each one links to its own page and shows how long it took
-8. Flake color picker
-9. 4-step process
-10. Google reviews
-11. Warranty + financing
-12. Service areas: compact county cards, every county and city links to its own page
-13. FAQ: 5 questions with a sticky intro and a link to the full `/faq` page
-14. Final quote form: the same 3-step form as the hero
-15. Footer with services, service areas and company links
+5. Why Florida floors fail (with a Learn more about us button)
+6. Recent projects: each one links to its own page and shows how long it took
+7. Flake color picker
+8. 4-step process
+9. Google reviews
+10. Warranty + financing
+11. Service areas: compact county cards, every county and city links to its own page
+12. FAQ: 5 questions with a sticky intro and a link to the full `/faq` page
+13. Final quote form: the same 3-step form as the hero
+14. Footer with services, service areas and company links
 
 ## Service area URLs
 
@@ -77,7 +76,6 @@ Each project in the gallery links to its own page (still to be built):
 
 | Item | Where |
 | --- | --- |
-| Estimator prices other than garage flake | `PRICING` in `js/main.js` |
 | Flake blend names and colors (illustrative) | `BLENDS` in `js/main.js` |
 | Logo and photos are loaded from the current site's CDN | copy them into this repo before the old site is switched off |
 | Lead delivery (forms don't send anywhere yet) | `sendLead()` in `js/main.js` |

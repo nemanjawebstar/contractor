@@ -145,10 +145,7 @@
       </ul>
       <div class="hero__ctas">
         <a href="#quote" class="btn btn--primary btn--lg" data-cta="hero">Get Your Free Quote <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        <a href="tel:+17274209541" class="call-link">
-          <span class="call-link__icon"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg></span>
-          <span><small>Prefer to talk?</small>(727) 420-9541</span>
-        </a>
+        <a href="tel:+17274209541" class="hero__phone"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg> (727) 420-9541</a>
       </div>
     </div>
 
@@ -162,7 +159,6 @@
       </div>
 
       <form class="quote-form" id="quoteForm" novalidate>
-        <input type="hidden" name="estimate" value="">
         <!-- STEP 1 -->
         <fieldset class="step is-active" data-step="1">
           <legend>What are we coating?</legend>
@@ -223,7 +219,7 @@
         </fieldset>
 
         <div class="quote-form__nav">
-          <button type="button" class="btn btn--text" data-q="back" hidden><svg class="ico" aria-hidden="true"><use href="#i-arrow-left"/></svg> Back</button>
+          <button type="button" class="btn btn--text" data-q="back" hidden>Back</button>
           <button type="button" class="btn btn--primary btn--block" data-q="next">Continue <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
           <button type="submit" class="btn btn--primary btn--block" data-q="submit" hidden>Get Your Free Quote <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
         </div>
@@ -282,7 +278,7 @@
           <p class="service-card__text">Flake, metallic and polyaspartic systems over a moisture vapor barrier. Typically $4&ndash;$6 per sq ft.</p>
           <div class="service-card__actions">
             <a href="#quote" class="btn btn--primary btn--block" data-quote-project="garage" data-cta="service-garage">Get a Quote <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-            <a href="/garage-floor-coatings" class="link-arrow">Learn more <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a href="/garage-floor-coatings" class="link-arrow">Learn more</a>
           </div>
         </div>
       </article>
@@ -294,7 +290,7 @@
           <p class="service-card__text">Slip-resistant and UV-stable, so it stands up to pool chemicals and holds its color all summer.</p>
           <div class="service-card__actions">
             <a href="#quote" class="btn btn--primary btn--block" data-quote-project="pool" data-cta="service-pool">Get a Quote <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-            <a href="/pool-deck-coatings" class="link-arrow">Learn more <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a href="/pool-deck-coatings" class="link-arrow">Learn more</a>
           </div>
         </div>
       </article>
@@ -306,7 +302,7 @@
           <p class="service-card__text">Flake, terrazzo-style or solid color finishes that protect your patio from stains and weather.</p>
           <div class="service-card__actions">
             <a href="#quote" class="btn btn--primary btn--block" data-quote-project="patio" data-cta="service-patio">Get a Quote <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-            <a href="/patio-coatings" class="link-arrow">Learn more <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a href="/patio-coatings" class="link-arrow">Learn more</a>
           </div>
         </div>
       </article>
@@ -318,7 +314,7 @@
           <p class="service-card__text">Epoxy and polyurethane systems for warehouses, retail and industrial floors with heavy traffic.</p>
           <div class="service-card__actions">
             <a href="#quote" class="btn btn--primary btn--block" data-quote-project="commercial" data-cta="service-commercial">Get a Quote <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-            <a href="/commercial" class="link-arrow">Learn more <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a href="/commercial" class="link-arrow">Learn more</a>
           </div>
         </div>
       </article>
@@ -333,83 +329,12 @@
       <p class="eyebrow eyebrow--light">Why our floors last</p>
       <h2>Why Florida floors fail, and <span class="hl">why ours don't.</span></h2>
       <p>Florida slabs push moisture up all year. A coating rolled onto an acid-washed slab has nothing to grip and nothing to stop that pressure, so it bubbles and peels. We diamond-grind every floor, lay down a moisture vapor barrier base, broadcast flake wall to wall and finish with a UV-stable polyaspartic topcoat.</p>
-      <a href="#quote" class="btn btn--primary compare__cta" data-cta="compare">Get Your Free Quote <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a href="/about" class="btn btn--primary compare__cta" data-cta="about">Learn more about us</a>
     </div>
 
     <div class="compare__photo reveal">
         <img loading="lazy" src="https://irp.cdn-website.com/f3568c92/dms3rep/multi/opt/IMG_3387-1280w.jpg" alt="Metallic epoxy garage floor installed by Concrete Surface Pros">
         <span class="compare__photo-tag"><svg class="ico" aria-hidden="true"><use href="#i-grind"/></svg> Diamond-ground, every time</span>
-    </div>
-  </div>
-</section>
-
-<!-- ============ ESTIMATOR ============ -->
-<section class="section estimator" id="estimator">
-  <div class="container">
-    <div class="section-head">
-      <h2>What will my floor cost?</h2>
-      <p class="section-head__lead">No "call for pricing" games. Get a realistic range in 10 seconds, then we'll confirm your exact, all-inclusive price at a free visit.</p>
-    </div>
-
-    <div class="estimator__card reveal">
-      <form class="estimator__controls" id="estimatorForm" onsubmit="return false">
-        <div class="est-group">
-          <p class="est-label">1. Project type</p>
-          <div class="seg" role="radiogroup" aria-label="Project type">
-            <label><input type="radio" name="etype" value="garage" checked><span>Garage</span></label>
-            <label><input type="radio" name="etype" value="pool"><span>Pool Deck</span></label>
-            <label><input type="radio" name="etype" value="patio"><span>Patio</span></label>
-            <label><input type="radio" name="etype" value="commercial"><span>Commercial</span></label>
-          </div>
-        </div>
-
-        <div class="est-group">
-          <div class="est-label-row">
-            <label class="est-label" for="esize">2. Size</label>
-            <output class="est-size" id="esizeOut" for="esize">450 sq ft</output>
-          </div>
-          <input type="range" id="esize" name="esize" min="150" max="5000" step="25" value="450">
-          <div class="presets" id="sizePresets">
-            <button type="button" data-size="250">1-car</button>
-            <button type="button" data-size="450" class="is-active">2-car</button>
-            <button type="button" data-size="650">3-car</button>
-            <button type="button" data-size="850">4-car</button>
-          </div>
-        </div>
-
-        <div class="est-group">
-          <p class="est-label">3. Finish</p>
-          <div class="finish-grid">
-            <label class="finish"><input type="radio" name="efinish" value="flake" checked><span><b>Decorative flake</b><small>Most popular, hides imperfections</small></span></label>
-            <label class="finish"><input type="radio" name="efinish" value="metallic"><span><b>Metallic epoxy</b><small>Marbled, showroom look</small></span></label>
-            <label class="finish"><input type="radio" name="efinish" value="quartz"><span><b>Quartz</b><small>Extra grip &amp; abrasion resistance</small></span></label>
-            <label class="finish"><input type="radio" name="efinish" value="solid"><span><b>Solid color</b><small>Clean and budget-friendly</small></span></label>
-          </div>
-        </div>
-
-        <div class="est-group">
-          <p class="est-label">4. Add-ons <span class="opt">(optional)</span></p>
-          <div class="addons">
-            <label class="check"><input type="checkbox" name="addon" value="cracks"><span>Heavy crack &amp; spall repair</span></label>
-            <label class="check"><input type="checkbox" name="addon" value="stem"><span>Coat stem walls / curbs</span></label>
-            <label class="check"><input type="checkbox" name="addon" value="antislip"><span>Extra anti-slip texture</span></label>
-          </div>
-        </div>
-      </form>
-
-      <aside class="estimator__result" aria-live="polite">
-        <p class="estimator__result-label">Estimated investment</p>
-        <p class="estimator__price"><span id="estLow">$1,800</span><span class="dash">&ndash;</span><span id="estHigh">$2,700</span></p>
-        <p class="estimator__monthly"><svg class="ico" aria-hidden="true"><use href="#i-dollar"/></svg> Financing available</p>
-        <ul class="estimator__includes">
-          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Diamond grinding &amp; crack repair</li>
-          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Moisture vapor barrier base coat</li>
-          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> UV-stable polyaspartic topcoat</li>
-          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> All-inclusive, zero hidden fees</li>
-        </ul>
-        <a href="#get-quote" class="btn btn--primary btn--block btn--lg" id="estimateCta">Get Your Free Quote <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        <p class="estimator__fine">Ballpark only. Garage flake floors typically run $4&ndash;$6 per sq ft. Your exact, all-inclusive price depends on slab condition and is confirmed at your free estimate.</p>
-      </aside>
     </div>
   </div>
 </section>
@@ -429,12 +354,12 @@
     </div>
 
     <div class="gallery">
-      <a class="gallery__item gallery__item--tall reveal" href="/project-highlights/waterfront-lanai"><img loading="lazy" src="https://irp.cdn-website.com/f3568c92/dms3rep/multi/opt/IMG_4197-960w.jpg" alt="Flake-coated waterfront lanai with palm trees"><span class="gallery__time"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg> 1 day</span><span class="gallery__caption"><b>Waterfront lanai</b><span>Decorative flake</span></span></a>
-      <a class="gallery__item reveal" href="/project-highlights/pool-deck"><img loading="lazy" src="https://irp.cdn-website.com/f3568c92/dms3rep/multi/opt/IMG_0240-960w.jpg" alt="Curved pool deck with a flake coating"><span class="gallery__time"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg> 2 days</span><span class="gallery__caption"><b>Pool deck</b><span>Flake + UV-stable topcoat</span></span></a>
-      <a class="gallery__item reveal" href="/project-highlights/screened-pool-enclosure"><img loading="lazy" src="https://irp.cdn-website.com/f3568c92/dms3rep/multi/opt/IMG_3365-960w.jpg" alt="Screened pool enclosure with a coated deck"><span class="gallery__time"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg> 2 days</span><span class="gallery__caption"><b>Screened pool enclosure</b><span>Decorative flake</span></span></a>
-      <a class="gallery__item reveal" href="/project-highlights/bike-storage-room"><img loading="lazy" src="https://irp.cdn-website.com/f3568c92/dms3rep/multi/opt/IMG_0120-960w.jpg" alt="Building bike storage room with a coated floor"><span class="gallery__time"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg> 1 day</span><span class="gallery__caption"><b>Bike storage room</b><span>Commercial flake</span></span></a>
-      <a class="gallery__item gallery__item--wide reveal" href="/project-highlights/backyard-patio"><img loading="lazy" src="https://irp.cdn-website.com/f3568c92/dms3rep/multi/opt/IMG_0266-960w.jpg" alt="Backyard patio with a coated concrete slab and seating"><span class="gallery__time"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg> 1 day</span><span class="gallery__caption"><b>Backyard patio</b><span>Decorative flake</span></span></a>
-      <a class="gallery__item reveal" href="/project-highlights/covered-entry"><img loading="lazy" src="https://irp.cdn-website.com/f3568c92/dms3rep/multi/opt/IMG_4893-960w.jpg" alt="Covered entry with a flake-coated floor"><span class="gallery__time"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg> 1 day</span><span class="gallery__caption"><b>Covered entry</b><span>Decorative flake</span></span></a>
+      <a class="gallery__item gallery__item--tall reveal" href="/project-highlights/waterfront-lanai"><img loading="lazy" src="https://irp.cdn-website.com/f3568c92/dms3rep/multi/opt/IMG_4197-960w.jpg" alt="Flake-coated waterfront lanai with palm trees"><span class="gallery__time"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg> Installed in 1 day</span><span class="gallery__caption"><b>Waterfront lanai</b><span>Decorative flake</span></span></a>
+      <a class="gallery__item reveal" href="/project-highlights/pool-deck"><img loading="lazy" src="https://irp.cdn-website.com/f3568c92/dms3rep/multi/opt/IMG_0240-960w.jpg" alt="Curved pool deck with a flake coating"><span class="gallery__time"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg> Installed in 2 days</span><span class="gallery__caption"><b>Pool deck</b><span>Flake + UV-stable topcoat</span></span></a>
+      <a class="gallery__item reveal" href="/project-highlights/screened-pool-enclosure"><img loading="lazy" src="https://irp.cdn-website.com/f3568c92/dms3rep/multi/opt/IMG_3365-960w.jpg" alt="Screened pool enclosure with a coated deck"><span class="gallery__time"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg> Installed in 2 days</span><span class="gallery__caption"><b>Screened pool enclosure</b><span>Decorative flake</span></span></a>
+      <a class="gallery__item reveal" href="/project-highlights/bike-storage-room"><img loading="lazy" src="https://irp.cdn-website.com/f3568c92/dms3rep/multi/opt/IMG_0120-960w.jpg" alt="Building bike storage room with a coated floor"><span class="gallery__time"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg> Installed in 1 day</span><span class="gallery__caption"><b>Bike storage room</b><span>Commercial flake</span></span></a>
+      <a class="gallery__item gallery__item--wide reveal" href="/project-highlights/backyard-patio"><img loading="lazy" src="https://irp.cdn-website.com/f3568c92/dms3rep/multi/opt/IMG_0266-960w.jpg" alt="Backyard patio with a coated concrete slab and seating"><span class="gallery__time"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg> Installed in 1 day</span><span class="gallery__caption"><b>Backyard patio</b><span>Decorative flake</span></span></a>
+      <a class="gallery__item reveal" href="/project-highlights/covered-entry"><img loading="lazy" src="https://irp.cdn-website.com/f3568c92/dms3rep/multi/opt/IMG_4893-960w.jpg" alt="Covered entry with a flake-coated floor"><span class="gallery__time"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg> Installed in 1 day</span><span class="gallery__caption"><b>Covered entry</b><span>Decorative flake</span></span></a>
     </div>
   </div>
 </section>
@@ -708,7 +633,6 @@
       </div>
 
       <form class="quote-form" id="contactQuoteForm" novalidate>
-        <input type="hidden" name="estimate" value="">
         <!-- STEP 1 -->
         <fieldset class="step is-active" data-step="1">
           <legend>What are we coating?</legend>
@@ -769,7 +693,7 @@
         </fieldset>
 
         <div class="quote-form__nav">
-          <button type="button" class="btn btn--text" data-q="back" hidden><svg class="ico" aria-hidden="true"><use href="#i-arrow-left"/></svg> Back</button>
+          <button type="button" class="btn btn--text" data-q="back" hidden>Back</button>
           <button type="button" class="btn btn--primary btn--block" data-q="next">Continue <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
           <button type="submit" class="btn btn--primary btn--block" data-q="submit" hidden>Get Your Free Quote <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
         </div>
