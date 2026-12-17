@@ -283,11 +283,46 @@
     });
   });
 
-  /* ---------- FAQ: one open at a time ---------- */
+  /* ---------- FAQ: one open at a time, answers slide open and closed ---------- */
   var faqs = $$(".faq-item");
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var FAQ_EASE = "cubic-bezier(.4, 0, .2, 1)";
+
+  function faqAnimate(d, opening) {
+    var body = d.querySelector("summary + div");
+    var from = d.open ? body.getBoundingClientRect().height : 0;
+    if (d._anim) d._anim.cancel();
+    if (opening) {
+      d.open = true;
+      d.classList.add("is-open");
+    } else {
+      d.classList.remove("is-open");
+    }
+    if (reduceMotion.matches || !body.animate) {
+      if (!opening) d.open = false;
+      return;
+    }
+    var to = opening ? body.scrollHeight : 0;
+    d._anim = body.animate(
+      [{ height: from + "px", opacity: opening ? 0 : 1 }, { height: to + "px", opacity: opening ? 1 : 0 }],
+      { duration: 320, easing: FAQ_EASE }
+    );
+    var anim = d._anim;
+    anim.onfinish = function () {
+      if (d._anim === anim) d._anim = null;
+      if (!opening) d.open = false;
+    };
+  }
+
   faqs.forEach(function (d) {
-    d.addEventListener("toggle", function () {
-      if (d.open) faqs.forEach(function (o) { if (o !== d) o.open = false; });
+    if (d.open) d.classList.add("is-open");
+    d.querySelector("summary").addEventListener("click", function (e) {
+      e.preventDefault();
+      var opening = !d.classList.contains("is-open");
+      faqAnimate(d, opening);
+      if (opening) faqs.forEach(function (o) {
+        if (o !== d && o.classList.contains("is-open")) faqAnimate(o, false);
+      });
     });
   });
 })();

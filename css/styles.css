@@ -122,7 +122,7 @@ h3 { font-size: clamp(1.15rem, 1.6vw, 1.32rem); font-weight: 600; letter-spacing
 .btn {
   --btn-bg: var(--navy); --btn-fg: var(--white);
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-  min-height: 54px; padding: 0 28px;
+  min-height: 54px; padding: 0 22px;
   border: 2px solid transparent; border-radius: 8px;
   background: var(--btn-bg); color: var(--btn-fg);
   font-family: var(--font-display); font-weight: 600; font-size: 1rem; line-height: 1.1; text-align: center;
@@ -428,12 +428,13 @@ h3 { font-size: clamp(1.15rem, 1.6vw, 1.32rem); font-weight: 600; letter-spacing
 .faq__intro > p:not(.eyebrow) { margin-top: 18px; color: var(--muted); font-size: 1.05rem; }
 .faq__list { display: grid; gap: 12px; }
 .faq-item { background: var(--paper); border-radius: var(--radius); border: 1px solid transparent; transition: border-color .2s, box-shadow .2s, background .2s; }
-.faq-item[open] { background: var(--white); border-color: var(--line); }
+.faq-item.is-open { background: var(--white); border-color: var(--line); }
 .faq-item summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 22px; font-family: var(--font-display); font-weight: 600; font-size: 1.02rem; color: var(--navy); }
 .faq-item summary::-webkit-details-marker { display: none; }
 .faq-item summary::after { content: ""; flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23262261' stroke-width='2.4' stroke-linecap='round' d='M12 6v12M6 12h12'/%3E%3C/svg%3E") center / 14px no-repeat; border: 1px solid var(--line); transition: transform .25s, background-color .25s; }
-.faq-item[open] summary::after { transform: rotate(45deg); background-color: var(--red-soft); border-color: #F2CFD1; }
-.faq-item div { padding: 0 22px 20px; color: var(--muted); }
+.faq-item.is-open summary::after { transform: rotate(45deg); background-color: var(--red-soft); border-color: #F2CFD1; }
+.faq-item div { padding: 0 22px; overflow: hidden; color: var(--muted); }
+.faq-item div > :last-child { padding-bottom: 20px; }
 .faq__all { justify-self: center; margin-top: 12px; }
 .faq-item a { color: var(--red); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
 
