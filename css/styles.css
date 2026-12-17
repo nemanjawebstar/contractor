@@ -323,6 +323,7 @@ h3 { font-size: clamp(1.15rem, 1.6vw, 1.32rem); font-weight: 600; letter-spacing
 .service-card h3 a:hover { color: var(--red); }
 .service-card__text { font-size: .94rem; color: var(--muted); }
 .service-card__actions { margin-top: auto; display: grid; justify-items: center; gap: 12px; padding-top: 6px; }
+.service-card__actions .link-arrow { font-size: .88rem; font-weight: 500; }
 
 /* ---------- Compare ---------- */
 .compare { overflow: hidden; }
